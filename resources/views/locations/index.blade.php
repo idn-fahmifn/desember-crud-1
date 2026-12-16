@@ -22,6 +22,23 @@
                         </div>
                     </div>
 
+
+                    @if (session('message'))
+                     <div x-data="{ show: true }" x-show="show"
+                        class="my-6 flex items-center justify-between bg-blue-100 border border-blue-300 text-blue-700 px-6 py-4 rounded-lg">
+
+                        <span class="font-semibold capitalize">
+                            {{ session('message') }}
+                        </span>
+
+                        <button @click="show = false">
+                            ✕
+                        </button>
+                    </div>
+                    @endif
+
+
+
                     <div class="border border-1 mt-4 p-6 rounded overflow-hidden">
                         <table class="w-full">
                             <thead>
@@ -81,7 +98,11 @@
                 <div class="py-2">
                     <label for="desc_loc">Deskripsi Ruangan</label>
                     <x-textarea name="desc_loc" id="desc_loc" class="block mt-1 w-full"></x-textarea>
-                    <x-input-error :messages="$errors->get('loc_name')" />
+                    <x-input-error :messages="$errors->get('desc_loc')" />
+                </div>
+
+                <div class="py-2">
+                    <x-purple-button type="submit">Tambah</x-purple-button>
                 </div>
 
             </form>

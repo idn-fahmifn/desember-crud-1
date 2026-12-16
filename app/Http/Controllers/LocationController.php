@@ -3,11 +3,34 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+
+use App\Models\Location;
 
 class LocationController extends Controller
 {
     public function index()
     {
         return view('locations.index');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'loc_name' => ['required', 'string', 'min:5', 'max:30'], 
+            'ukuran' => ['required', 'in:small,medium,large'],
+            'desc_loc' => ['required']
+        ]);
+
+        $simpan = [
+            'location_name' => $request->loc_name,
+            'size' => $request->ukuran,
+            'desc' => $request->desc_loc,
+            'uuid' => Str::uuid7()
+        ];
+
+        Location::create($simpan);
+        return back()->with('message', 'Lokasi berhasil disimpan');
+
     }
 }
