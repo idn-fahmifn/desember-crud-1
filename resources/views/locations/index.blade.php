@@ -14,7 +14,11 @@
                             Daftar lokasi penyimpanan barang
                         </h3>
                         <div class="">
-                            <a href="" class="bg-red-600 text-white px-6 py-2 pointer rounded hover:bg-red-800">Tambah</a>
+
+                            <x-purple-button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'create-new')">
+                                Tambah
+                            </x-purple-button>
+
                         </div>
                     </div>
 
@@ -36,9 +40,14 @@
                             </tbody>
                         </table>
                     </div>
-
                 </div>
             </div>
         </div>
     </div>
+
+
+    <x-modal name="create-new" :show="$errors->any()" focusable>
+
+    </x-modal>
+
 </x-app-layout>
