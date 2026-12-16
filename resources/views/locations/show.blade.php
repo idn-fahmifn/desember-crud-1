@@ -16,7 +16,7 @@
                         <div class="">
 
                             <x-purple-button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'create-new')">
-                                Tambah
+                                Edit
                             </x-purple-button>
 
                         </div>
@@ -92,11 +92,12 @@
 
     <x-modal name="create-new" :show="$errors->any()" focusable>
         <div class="p-8">
-            <h3 class="text-slate-900 text-lg font-semibold">Tambah lokasi baru</h3>
+            <h3 class="text-slate-900 text-lg font-semibold">Edit lokasi</h3>
             <form action="" method="post">
+                @method('put')
                 <div class="py-2">
                     <label for="loc_name">Nama Lokasi</label>
-                    <x-text-input type="text" name="loc_name" id="loc_name" class="w-full block mt-1" required :value="old('loc_name')" />
+                    <x-text-input type="text" name="loc_name" id="loc_name" class="w-full block mt-1" required :value="old('loc_name', $location->location_name)" />
                     <x-input-error :messages="$errors->get('loc_name')" />
                 </div>
 
@@ -113,7 +114,7 @@
                     @foreach ($ukuran as $size => $label)
                         <div class="flex justify-between">
                             <label for="{{$label}}">
-                                <input type="radio" name="ukuran" id="{{ $label }}" value="{{ $size }}" @checked(old('ukuran') == $size)>
+                                <input type="radio" name="ukuran" id="{{ $label }}" value="{{ $size }}" @checked(old('ukuran', $location->size) == $size)>
                                 <span class="ms-2 text-sm">{{$label}}</span>
                             </label>
                         </div>
@@ -124,12 +125,12 @@
 
                 <div class="py-2">
                     <label for="desc_loc">Deskripsi Ruangan</label>
-                    <x-textarea name="desc_loc" id="desc_loc" class="block mt-1 w-full"></x-textarea>
+                    <x-textarea name="desc_loc" id="desc_loc" class="block mt-1 w-full">{{@old('desc_loc', $location->desc)}}</x-textarea>
                     <x-input-error :messages="$errors->get('desc_loc')" />
                 </div>
 
                 <div class="py-2">
-                    <x-purple-button type="submit">Tambah</x-purple-button>
+                    <x-purple-button type="submit">Edit</x-purple-button>
                 </div>
 
             </form>
