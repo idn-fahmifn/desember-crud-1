@@ -47,7 +47,16 @@
 
 
     <x-modal name="create-new" :show="$errors->any()" focusable>
-
+        <div class="p-8">
+            <h3 class="text-slate-900 text-lg font-semibold">Tambah lokasi baru</h3>
+            <form action="" method="post">
+                <div class="py-6">
+                    <label for="loc_name">Nama Lokasi</label>
+                    <x-text-input type="text" name="loc_name" id="loc_name" class="w-full block mt-1" required :value="old('loc_name')" />
+                    <x-input-error :messages="$errors->get('loc_name')" />
+                </div>
+            </form>
+        </div>
     </x-modal>
 
 </x-app-layout>
