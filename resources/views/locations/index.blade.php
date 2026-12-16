@@ -24,7 +24,7 @@
 
 
                     @if (session('message'))
-                     <div x-data="{ show: true }" x-show="show"
+                     <div x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 5000)"
                         class="my-6 flex items-center justify-between bg-blue-100 border border-blue-300 text-blue-700 px-6 py-4 rounded-lg">
 
                         <span class="font-semibold capitalize">
