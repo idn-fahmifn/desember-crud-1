@@ -18,6 +18,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // index
     Route::get('/locations', [LocationController::class, 'index'])->name('location.index');
     Route::post('/locations', [LocationController::class, 'store'])->name('location.store');
+    Route::get('/locations/{param}', [LocationController::class, 'show'])->name('location.show');
 
 });
 

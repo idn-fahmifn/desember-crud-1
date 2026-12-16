@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-use App\Models\Location;
+use App\Models\{Item, Location};
 
 class LocationController extends Controller
 {
@@ -33,6 +33,13 @@ class LocationController extends Controller
 
         Location::create($simpan);
         return back()->with('message', 'Lokasi berhasil disimpan');
-
     }
+
+    public function show($param)
+    {
+        $location = Location::where('uuid', $param)->firstOrFail();
+        $items = Item::where('location_id', $location->id)->get();
+        return view('locations.show', compact('location', 'items'));
+    }
+
 }
