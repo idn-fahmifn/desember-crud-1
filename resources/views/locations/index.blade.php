@@ -7,16 +7,36 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border">
                 <div class="p-6 text-gray-900">
                     <div class="flex justify-between">
                         <h3 class="font-semibold text-lg">
                             Daftar lokasi penyimpanan barang
                         </h3>
                         <div class="">
-                            <a href="" class="bg-red-600">Tambah</a>
+                            <a href="" class="bg-red-600 text-white px-6 py-2 pointer rounded hover:bg-red-800">Tambah</a>
                         </div>
                     </div>
+
+                    <div class="border border-1 mt-4 p-6 rounded overflow-hidden">
+                        <table class="w-full">
+                            <thead>
+                                <th class="border-b text-start">Nama Lokasi</th>
+                                <th class="border-b text-start">Jumlah Barang</th>
+                                <th class="border-b text-start">Pilihan</th>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="py-4 text-start">Gudang A</td>
+                                    <td class="py-4 text-start">40</td>
+                                    <td class="py-4 text-start">
+                                        <a href="" class="bg-red-600 text-white px-4 text-xs py-2 pointer rounded hover:bg-red-800">detail</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
                 </div>
             </div>
         </div>
