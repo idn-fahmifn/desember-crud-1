@@ -47,13 +47,24 @@
                                 <th class="border-b text-start">Pilihan</th>
                             </thead>
                             <tbody>
+
+                            @forelse ($locations as $loc)
                                 <tr class="border-b">
-                                    <td class="py-4 text-start">Gudang A</td>
-                                    <td class="py-4 text-start">40</td>
+                                    <td class="py-4 text-start">{{$loc->location_name}}</td>
+                                    <td class="py-4 text-start">{{$loc->item_count}} barang</td>
                                     <td class="py-4 text-start">
-                                        <a href="" class="bg-red-600 text-white px-4 text-xs py-2 pointer rounded hover:bg-red-800">detail</a>
+                                        <a href="" class="bg-purple-600 text-white px-4 text-xs py-2 pointer rounded hover:bg-purple-800">detail</a>
                                     </td>
                                 </tr>
+                            @empty
+
+                            <tr>
+                                <td colspan="3" class="py-8 text-center">Lokasi tidak ditemukan</td>
+                            </tr>
+                                
+                            @endforelse
+
+                                
                             </tbody>
                         </table>
                     </div>

@@ -11,7 +11,9 @@ class LocationController extends Controller
 {
     public function index()
     {
-        return view('locations.index');
+        return view('locations.index', [
+            'locations' => Location::withCount('item')->get()
+        ]);
     }
 
     public function store(Request $request)
