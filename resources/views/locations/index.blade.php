@@ -50,11 +50,40 @@
         <div class="p-8">
             <h3 class="text-slate-900 text-lg font-semibold">Tambah lokasi baru</h3>
             <form action="" method="post">
-                <div class="py-6">
+                <div class="py-2">
                     <label for="loc_name">Nama Lokasi</label>
                     <x-text-input type="text" name="loc_name" id="loc_name" class="w-full block mt-1" required :value="old('loc_name')" />
                     <x-input-error :messages="$errors->get('loc_name')" />
                 </div>
+
+                <div class="py-2">
+                    <label for="">Ukuran Ruangan</label>
+                    @php
+                        $ukuran = [
+                            'small' => 'small',
+                            'medium' => 'medium',
+                            'large' => 'large'
+                        ]
+                    @endphp
+
+                    @foreach ($ukuran as $size => $label)
+                        <div class="flex justify-between">
+                            <label for="{{$label}}">
+                                <input type="radio" name="ukuran" id="{{ $label }}" value="{{ $size }}" @checked(old('ukuran') == $size)>
+                                <span class="ms-2 text-sm">{{$label}}</span>
+                            </label>
+                        </div>
+                     @endforeach
+
+                    <x-input-error :messages="$errors->get('ukuran')" />
+                </div>
+
+                <div class="py-2">
+                    <label for="desc_loc">Deskripsi Ruangan</label>
+                    <x-textarea name="desc_loc" id="desc_loc" class="block mt-1 w-full"></x-textarea>
+                    <x-input-error :messages="$errors->get('loc_name')" />
+                </div>
+
             </form>
         </div>
     </x-modal>
