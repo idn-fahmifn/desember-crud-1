@@ -43,29 +43,29 @@
                     </div>
                     @endif
 
-                    <div class="border border-1 mt-4 py-6 rounded rounded-lg bg-purple-800 overflow-hidden">
+                    <div class="border border-1 mt-4 py-6 rounded rounded-lg overflow-hidden">
                         <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
                             <div class="my-2">
-                                <p class="font-semibold text-xl text-white">Nama Barang</p>
-                                <p class="mt-1 text-white">{{$item->item_name}}</p>
+                                <p class="font-semibold text-xl">Nama Barang</p>
+                                <p class="mt-1">{{$item->item_name}}</p>
                             </div>
                             <div class="my-2">
-                                <p class="font-semibold text-xl text-white">Stok</p>
-                                <p class="mt-1 text-white"> {{$item->stock }} {{$item->stock <= 10 ? ' - stok menipis' : '' }}</p>
+                                <p class="font-semibold text-xl">Stok</p>
+                                <p class="mt-1"> {{$item->stock }} {{$item->stock <= 10 ? ' - stok menipis' : '' }}</p>
                             </div>
                             <div class="my-2">
-                                <p class="font-semibold text-xl text-white">Lokasi Penyimpanan</p>
-                                <p class="mt-1 text-white">{{$item->location->location_name}}</p>
+                                <p class="font-semibold text-xl">Lokasi Penyimpanan</p>
+                                <p class="mt-1">{{$item->location->location_name}}</p>
                             </div>
                             <div class="my-2">
-                                <p class="font-semibold text-xl text-white">Brand</p>
-                                <p class="mt-1 text-white">{{$item->brand}}</p>
+                                <p class="font-semibold text-xl">Brand</p>
+                                <p class="mt-1">{{$item->brand}}</p>
                             </div>
                         </div>
                         <div class="p-4 grid grid-cols-1 md:grid-cols-2">
                             <div class="my-2">
-                                <p class="font-semibold text-xl text-white">Deskripsi</p>
-                                <p class="mt-1 text-white">{{$item->desc}}</p>
+                                <p class="font-semibold text-xl">Deskripsi</p>
+                                <p class="mt-1">{{$item->desc}}</p>
                             </div>
                             <div class="my-2">
                                 <div class="rounded">
