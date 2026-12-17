@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 use App\Models\{Item, Location};
 
@@ -83,9 +84,45 @@ class ItemController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $uuid)
     {
-        //
+        $request->validate([
+            'item_name' => ['required', 'string', 'min:2', 'max:50'],
+            'item_brand' => ['required', 'string', 'min:2', 'max:50'],
+            'stok' => ['required', 'integer', 'min:0', 'max:999'],
+            'penyimpanan' => ['required', 'integer', 'exists:locations,id'],
+            'gambar' => ['file', 'mimes:png,jpg,jpeg', 'max:2048'],
+            'desc_barang' => ['required']
+        ]);
+
+        $simpan = [
+            'item_name' => $request->item_name,
+            'brand' => $request->item_brand,
+            'stock' => $request->stok,
+            'desc' => $request->desc_barang,
+            'location_id' => $request->penyimpanan,
+            'uuid' => Str::uuid7()
+        ];
+
+        $item = Item::where('uuid', $uuid)->first();
+
+        // jika gambar diubah
+        if($request->hasFile('gambar')){
+            Storage::disk('public')->delete('images/items/' . $item->image);
+
+            $img = $request->file('gambar');
+            $path = 'images/items';
+            $format = $img->getClientOriginalExtension();
+            $nama = 'items-image_'.now('Asia/jakarta')->format('Ymdhis').uniqid().'.'.$format; 
+            $simpan['image'] = $nama;
+            //items_image_20261217135250abcfek.jpg
+
+            $img->storeAs($path, $nama, 'public');
+
+        }
+
+        $item->update($simpan);
+        return redirect()->route('items.show', $item->uuid)->with('message', 'Barang berhasil diubah');
     }
 
     /**

@@ -84,6 +84,7 @@
         <div class="p-8">
             <h3 class="text-slate-900 text-lg font-semibold">Edit Barang</h3>
             <form action="{{route('items.update', $item->uuid)}}" method="post" enctype="multipart/form-data">
+                @method('put')
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                     <div class="py-2">
                         <label for="item_name">Nama Barang</label>
