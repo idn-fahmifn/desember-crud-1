@@ -16,9 +16,8 @@
                         <div class="">
                             <form action="{{route('items.destroy', $item->uuid)}}" method="post">
                             @method('delete')    
-                            
                                 <x-danger-button onclick="return confirm('yakin mau menghapus barang {{$item->item_name}} ?')" type="submit">
-                                    Hapus Lokasi
+                                    Hapus Barang
                                 </x-danger-button>
 
                                 <x-purple-button type="button" class="ms-4" x-data="" x-on:click.prevent="$dispatch('open-modal', 'create-new')">

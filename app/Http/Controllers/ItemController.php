@@ -128,8 +128,11 @@ class ItemController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($uuid)
     {
-        //
+        $item = Item::where('uuid', $uuid)->first();
+        Storage::disk('public')->delete('images/items/' . $item->image);
+        $item->delete();
+        return redirect()->route('items.index')->with('message', 'Barang berhasil dihapus');
     }
 }
