@@ -50,10 +50,10 @@
 
                             @forelse ($items as $item)
                                 <tr class="border-b">
-                                    <td class="py-4 text-start">{{$loc->location_name}}</td>
-                                    <td class="py-4 text-start">{{$loc->item_count}} unit</td>
+                                    <td class="py-4 text-start">{{$item->item_name}}</td>
+                                    <td class="py-4 text-start">{{$item->stock}} unit</td>
                                     <td class="py-4 text-start">
-                                        <a href="{{route('items.show', $loc->uuid)}}" class="bg-purple-600 text-white px-4 text-xs py-2 pointer rounded hover:bg-purple-800">detail</a>
+                                        <a href="{{route('items.show', $item->uuid)}}" class="bg-purple-600 text-white px-4 text-xs py-2 pointer rounded hover:bg-purple-800">detail</a>
                                     </td>
                                 </tr>
                             @empty

@@ -57,7 +57,9 @@ class ItemController extends Controller
         $simpan['image'] = $nama;
         //items_image_20261217135250abcfek.jpg
 
-        return $simpan;
+        $img->storeAs($path, $nama, 'public');
+        Item::create($simpan);
+        return back()->with('message', 'Barang berhasil disimpan');
     }
 
     /**
