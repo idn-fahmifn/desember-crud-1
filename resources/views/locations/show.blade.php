@@ -15,9 +15,20 @@
                         </h3>
                         <div class="">
 
-                            <x-purple-button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'create-new')">
-                                Edit
-                            </x-purple-button>
+                            <form action="{{route('location.destroy', $location->uuid)}}" method="post">
+                            @method('delete')    
+                            
+                                <x-danger-button onclick="return confirm('yakin mau menghapus lokasi {{$location->location_name}} ?')" type="submit">
+                                    Hapus Lokasi
+                                </x-danger-button>
+
+                                <x-purple-button type="button" class="ms-4" x-data="" x-on:click.prevent="$dispatch('open-modal', 'create-new')">
+                                    Edit
+                                </x-purple-button>
+
+                            </form>
+
+                            
 
                         </div>
                     </div>
@@ -38,14 +49,14 @@
                     @endif
 
                     <div class="border border-1 mt-4 py-6 rounded rounded-lg bg-purple-800 overflow-hidden">
-                        <div class="p-4 flex justify-between">
+                        <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                             <div class="my-2">
                                 <p class="font-semibold text-xl text-white">Nama Lokasi</p>
                                 <p class="mt-1 text-white">{{$location->location_name}}</p>
                             </div>
                             <div class="my-2">
                                 <p class="font-semibold text-xl text-white">Ukuran Lokasi</p>
-                                <p class="mt-1 text-white">{{$location->size}}</p>
+                                <p class="mt-1 text-white">{{$location->size === 'small' ? 'Ruangan Kecil' : ($location->size === 'medium' ? 'Ruangan Sedang' : 'Ruangan Besar') }}</p>
                             </div>
                             <div class="my-2">
                                 <p class="font-semibold text-xl text-white">Tentang Lokasi</p>
@@ -93,7 +104,7 @@
     <x-modal name="create-new" :show="$errors->any()" focusable>
         <div class="p-8">
             <h3 class="text-slate-900 text-lg font-semibold">Edit lokasi</h3>
-            <form action="" method="post">
+            <form action="{{route('location.update', $location->uuid)}}" method="post">
                 @method('put')
                 <div class="py-2">
                     <label for="loc_name">Nama Lokasi</label>
