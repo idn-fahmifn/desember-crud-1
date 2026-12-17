@@ -14,7 +14,6 @@
                             Detail {{ $item->item_name }}
                         </h3>
                         <div class="">
-
                             <form action="{{route('items.destroy', $item->uuid)}}" method="post">
                             @method('delete')    
                             
@@ -25,11 +24,7 @@
                                 <x-purple-button type="button" class="ms-4" x-data="" x-on:click.prevent="$dispatch('open-modal', 'create-new')">
                                     Edit
                                 </x-purple-button>
-
                             </form>
-
-                            
-
                         </div>
                     </div>
 
@@ -49,18 +44,22 @@
                     @endif
 
                     <div class="border border-1 mt-4 py-6 rounded rounded-lg bg-purple-800 overflow-hidden">
-                        <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                        <div class="p-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
                             <div class="my-2">
                                 <p class="font-semibold text-xl text-white">Nama Barang</p>
                                 <p class="mt-1 text-white">{{$item->item_name}}</p>
                             </div>
                             <div class="my-2">
                                 <p class="font-semibold text-xl text-white">Stok</p>
-                                <p class="mt-1 text-white text-3xl">{{$item->stock}}</p>
+                                <p class="mt-1 text-white"> {{$item->stock }} {{$item->stock <= 10 ? ' - stok menipis' : '' }}</p>
                             </div>
                             <div class="my-2">
                                 <p class="font-semibold text-xl text-white">Lokasi Penyimpanan</p>
                                 <p class="mt-1 text-white">{{$item->location->location_name}}</p>
+                            </div>
+                            <div class="my-2">
+                                <p class="font-semibold text-xl text-white">Brand</p>
+                                <p class="mt-1 text-white">{{$item->brand}}</p>
                             </div>
                         </div>
                     </div>
