@@ -65,9 +65,11 @@ class ItemController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($uuid)
     {
-        //
+        $item = Item::where('uuid', $uuid)->firstOrFail();
+        $locations = Location::all();
+        return view('items.show', compact('item', 'locations'));
     }
 
     /**
