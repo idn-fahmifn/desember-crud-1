@@ -77,7 +77,7 @@
     <x-modal name="create-new" :show="$errors->any()" focusable>
         <div class="p-8">
             <h3 class="text-slate-900 text-lg font-semibold">Tambah lokasi baru</h3>
-            <form action="" method="post">
+            <form action="{{route('items.store')}}" method="post" enctype="multipart/form-data">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                     <div class="py-2">
                         <label for="item_name">Nama Barang</label>
