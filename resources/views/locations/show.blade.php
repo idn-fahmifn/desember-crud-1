@@ -37,19 +37,19 @@
                     </div>
                     @endif
 
-                    <div class="border border-1 mt-4 p-6 rounded overflow-hidden">
-                        <div class="p-6">
+                    <div class="border border-1 mt-4 py-6 rounded rounded-lg bg-purple-800 overflow-hidden">
+                        <div class="p-4 flex justify-between">
                             <div class="my-2">
-                                <p class="font-semibold text-xl text-indigo-600">Nama Lokasi</p>
-                                <p class="mt-1">{{$location->location_name}}</p>
+                                <p class="font-semibold text-xl text-white">Nama Lokasi</p>
+                                <p class="mt-1 text-white">{{$location->location_name}}</p>
                             </div>
                             <div class="my-2">
-                                <p class="font-semibold text-xl text-indigo-600">Ukuran Lokasi</p>
-                                <p class="mt-1">{{$location->size}}</p>
+                                <p class="font-semibold text-xl text-white">Ukuran Lokasi</p>
+                                <p class="mt-1 text-white">{{$location->size}}</p>
                             </div>
                             <div class="my-2">
-                                <p class="font-semibold text-xl text-indigo-600">Tentang Lokasi</p>
-                                <p class="mt-1">{{$location->desc}}</p>
+                                <p class="font-semibold text-xl text-white">Tentang Lokasi</p>
+                                <p class="mt-1 text-white">{{$location->desc}}</p>
                             </div>
                         </div>
                     </div>
