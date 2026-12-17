@@ -62,6 +62,18 @@
                                 <p class="mt-1 text-white">{{$item->brand}}</p>
                             </div>
                         </div>
+                        <div class="p-4 grid grid-cols-1 md:grid-cols-2">
+                            <div class="my-2">
+                                <p class="font-semibold text-xl text-white">Deskripsi</p>
+                                <p class="mt-1 text-white">{{$item->desc}}</p>
+                            </div>
+                            <div class="my-2">
+                                <div class="rounded">
+                                    <img src="{{asset('storage/images/items/'.$item->image)}}" width="240" alt="image barang">
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
             </div>
