@@ -1,0 +1,133 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Barang') }}
+        </h2>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg border">
+                <div class="p-6 text-gray-900">
+                    <div class="flex justify-between">
+                        <h3 class="font-semibold text-lg">
+                            Daftar semua barang
+                        </h3>
+                        <div class="">
+
+                            <x-purple-button type="button" x-data="" x-on:click.prevent="$dispatch('open-modal', 'create-new')">
+                                Tambah
+                            </x-purple-button>
+
+                        </div>
+                    </div>
+
+
+                    @if (session('message'))
+                     <div x-data="{ show: true }" x-show="show" x-transition x-init="setTimeout(() => show = false, 5000)"
+                        class="my-6 flex items-center justify-between bg-blue-100 border border-blue-300 text-blue-700 px-6 py-4 rounded-lg">
+
+                        <span class="font-semibold capitalize">
+                            {{ session('message') }}
+                        </span>
+
+                        <button @click="show = false">
+                            ✕
+                        </button>
+                    </div>
+                    @endif
+
+
+
+                    <div class="border border-1 mt-4 p-6 rounded overflow-hidden">
+                        <table class="w-full">
+                            <thead>
+                                <th class="border-b text-start">Nama Barang</th>
+                                <th class="border-b text-start">Stok</th>
+                                <th class="border-b text-start">Pilihan</th>
+                            </thead>
+                            <tbody>
+
+                            @forelse ($items as $item)
+                                <tr class="border-b">
+                                    <td class="py-4 text-start">{{$loc->location_name}}</td>
+                                    <td class="py-4 text-start">{{$loc->item_count}} unit</td>
+                                    <td class="py-4 text-start">
+                                        <a href="{{route('items.show', $loc->uuid)}}" class="bg-purple-600 text-white px-4 text-xs py-2 pointer rounded hover:bg-purple-800">detail</a>
+                                    </td>
+                                </tr>
+                            @empty
+
+                            <tr>
+                                <td colspan="3" class="py-8 text-center">Barang tidak ditemukan</td>
+                            </tr>
+                                
+                            @endforelse
+
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <x-modal name="create-new" :show="$errors->any()" focusable>
+        <div class="p-8">
+            <h3 class="text-slate-900 text-lg font-semibold">Tambah lokasi baru</h3>
+            <form action="" method="post">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <div class="py-2">
+                        <label for="item_name">Nama Barang</label>
+                        <x-text-input type="text" name="item_name" id="item_name" class="w-full block mt-1" required :value="old('item_name')" />
+                        <x-input-error :messages="$errors->get('item_name')" />
+                    </div>
+                        <div class="py-2">
+                        <label for="item_brand">Merk Barang</label>
+                        <x-text-input type="text" name="item_brand" id="item_brand" class="w-full block mt-1" required :value="old('item_brand')" />
+                        <x-input-error :messages="$errors->get('item_brand')" />
+                    </div>
+                </div>
+                
+                <div class="py-2">
+                    <label for="item_name">Stok Barang</label>
+                    <x-text-input type="number" name="stok" id="stok" class="w-full block mt-1" required :value="old('stok')" />
+                    <x-input-error :messages="$errors->get('stok')" />
+                </div>
+                
+                <div class="py-2">
+                    <label for="penyimpanan">Lokasi penyimpanan</label>
+                    <select name="penyimpanan" id="penyimpanan" class="w-full block mt-1 border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                        <option value="" disabled>pilih lokasi penyimpanan</option>
+                        @forelse ($locations as $location)
+                            <option value="{{$location->id}}">{{$location->location_name}}</option>
+                        @empty
+                            <option value="" disabled>Lokasi kosong</option>
+                        @endforelse
+                    </select>
+                    <x-input-error :messages="$errors->get('penyimpanan')" />
+                </div>
+
+                <div class="py-2">
+                    <label for="item_name">Gambar</label>
+                    <x-text-input type="file" accept="image/*" name="gambar" id="gambar" class="w-full block mt-1 text-xs py-6 px-2 border border-dashed" required :value="old('gambar')" />
+                    <x-input-error :messages="$errors->get('gambar')" />
+                </div>
+
+                <div class="py-2">
+                    <label for="desc_barang">Deskripsi Barang</label>
+                    <x-textarea name="desc_barang" id="desc_barang" class="block mt-1 w-full"></x-textarea>
+                    <x-input-error :messages="$errors->get('desc_barang')" />
+                </div>
+
+                <div class="py-2">
+                    <x-purple-button type="submit">Tambah</x-purple-button>
+                </div>
+
+            </form>
+        </div>
+    </x-modal>
+
+</x-app-layout>

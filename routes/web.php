@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\{LocationController, ProfileController};
+use App\Http\Controllers\{ItemController, LocationController, ProfileController};
 
 Route::get('/', function () {
     return view('welcome');
@@ -21,6 +21,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/locations/{param}', [LocationController::class, 'show'])->name('location.show');
     Route::put('/locations/{param}', [LocationController::class, 'update'])->name('location.update');
     Route::delete('/locations/{param}', [LocationController::class, 'destroy'])->name('location.destroy');
+
+    // routing untuk items
+    Route::resource('/items', ItemController::class);
+
 });
 
 Route::middleware('auth')->group(function () {
